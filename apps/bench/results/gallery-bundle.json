@@ -279,34 +279,34 @@
   },
   "swiftplot": {
     "boxplot": {
-      "libraryKb": 19.6
+      "libraryKb": 20.9
     },
     "candlestick": {
-      "libraryKb": 17.7
+      "libraryKb": 19
     },
     "combo": {
-      "libraryKb": 20.1
+      "libraryKb": 21.3
     },
     "donut": {
-      "libraryKb": 15.4
+      "libraryKb": 16.6
     },
     "heatmap": {
-      "libraryKb": 15.8
+      "libraryKb": 17.1
     },
     "radar": {
-      "libraryKb": 15.3
+      "libraryKb": 16.5
     },
     "sankey": {
-      "libraryKb": 17.9
+      "libraryKb": 19.1
     },
     "stacked-area": {
-      "libraryKb": 16.8
+      "libraryKb": 18.1
     },
     "stacked-bar": {
-      "libraryKb": 18.4
+      "libraryKb": 19.7
     },
     "treemap": {
-      "libraryKb": 16.4
+      "libraryKb": 17.6
     }
   },
   "tanstack": {

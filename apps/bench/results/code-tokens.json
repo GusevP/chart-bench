@@ -247,9 +247,9 @@
       "coverage": 10,
       "common": {
         "chart": 1468,
-        "adapter": 364,
+        "adapter": 362,
         "shared": 223,
-        "total": 2055,
+        "total": 2053,
         "files": [
           "src/arms/shared/donut.ts",
           "src/arms/shared/radar.ts",
@@ -1685,9 +1685,9 @@
     "swiftplot": {
       "survival+scatter": {
         "chart": 573,
-        "adapter": 364,
+        "adapter": 362,
         "shared": 0,
-        "total": 937,
+        "total": 935,
         "files": [
           "src/arms/swiftplot/charts.tsx",
           "src/arms/swiftplot/shared.tsx"
@@ -1695,9 +1695,9 @@
       },
       "boxplot": {
         "chart": 404,
-        "adapter": 364,
+        "adapter": 362,
         "shared": 724,
-        "total": 1492,
+        "total": 1490,
         "files": [
           "src/arms/shared/boxplot.ts",
           "src/arms/swiftplot/gallery/boxplot.tsx",
@@ -1706,9 +1706,9 @@
       },
       "candlestick": {
         "chart": 286,
-        "adapter": 364,
+        "adapter": 362,
         "shared": 844,
-        "total": 1494,
+        "total": 1492,
         "files": [
           "src/arms/shared/boxplot.ts",
           "src/arms/shared/candles.ts",
@@ -1717,10 +1717,10 @@
         ]
       },
       "combo": {
-        "chart": 295,
-        "adapter": 364,
+        "chart": 283,
+        "adapter": 362,
         "shared": 14,
-        "total": 673,
+        "total": 659,
         "files": [
           "src/arms/shared/combo.ts",
           "src/arms/swiftplot/gallery/combo.tsx",
@@ -1729,9 +1729,9 @@
       },
       "donut": {
         "chart": 188,
-        "adapter": 364,
+        "adapter": 362,
         "shared": 43,
-        "total": 595,
+        "total": 593,
         "files": [
           "src/arms/shared/donut.ts",
           "src/arms/swiftplot/gallery/donut.tsx",
@@ -1740,9 +1740,9 @@
       },
       "heatmap": {
         "chart": 353,
-        "adapter": 364,
+        "adapter": 362,
         "shared": 200,
-        "total": 917,
+        "total": 915,
         "files": [
           "src/arms/shared/colorRamp.ts",
           "src/arms/swiftplot/gallery/heatmap.tsx",
@@ -1751,9 +1751,9 @@
       },
       "radar": {
         "chart": 224,
-        "adapter": 364,
+        "adapter": 362,
         "shared": 159,
-        "total": 747,
+        "total": 745,
         "files": [
           "src/arms/shared/donut.ts",
           "src/arms/shared/radar.ts",
@@ -1763,9 +1763,9 @@
       },
       "sankey": {
         "chart": 360,
-        "adapter": 364,
+        "adapter": 362,
         "shared": 64,
-        "total": 788,
+        "total": 786,
         "files": [
           "src/arms/shared/sankey.ts",
           "src/arms/swiftplot/gallery/sankey.tsx",
@@ -1774,9 +1774,9 @@
       },
       "stacked-area": {
         "chart": 208,
-        "adapter": 364,
+        "adapter": 362,
         "shared": 0,
-        "total": 572,
+        "total": 570,
         "files": [
           "src/arms/swiftplot/gallery/stacked-area.tsx",
           "src/arms/swiftplot/shared.tsx"
@@ -1784,9 +1784,9 @@
       },
       "stacked-bar": {
         "chart": 207,
-        "adapter": 364,
+        "adapter": 362,
         "shared": 0,
-        "total": 571,
+        "total": 569,
         "files": [
           "src/arms/swiftplot/gallery/stacked-bar.tsx",
           "src/arms/swiftplot/shared.tsx"
@@ -1794,9 +1794,9 @@
       },
       "treemap": {
         "chart": 281,
-        "adapter": 364,
+        "adapter": 362,
         "shared": 0,
-        "total": 645,
+        "total": 643,
         "files": [
           "src/arms/swiftplot/gallery/treemap.tsx",
           "src/arms/swiftplot/shared.tsx"

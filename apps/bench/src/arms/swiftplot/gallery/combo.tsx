@@ -17,7 +17,7 @@ function Chart({ width, height, data, onSettled }: GalleryChartProps<'combo'>) {
       margin: { ...MARGIN, right: COMBO_RIGHT },
       x: band({ label: '', categories: data.categories }),
       y: { domain: 'nice', label: '' },
-      y2: { domain: [0, Math.max(...data.line.values) || 1], label: '' },
+      y2: { domain: [0, 'nice'], label: '' },
       marks: [
         bar({ x1, x2, y: data.bars.values, color: data.bars.color, label: data.bars.id }),
         line({

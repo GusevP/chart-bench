@@ -21,7 +21,7 @@ function live(tip: RefObject<TooltipOptions>): TooltipOptions {
     ? {
         mode: 'x',
         title: x => now('x').title(x),
-        value: (y, axis) => now('x').value(y, axis),
+        value: (...args) => now('x').value(...args),
         snap: x => now('x').snap?.(x) ?? x,
       }
     : { mode: 'nearest', text: (...args) => now('nearest').text(...args) };

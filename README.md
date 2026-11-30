@@ -160,17 +160,17 @@ Implementation burden of these ports under this contract, not a ranking of how s
 
 | Chart | Recharts | nivo | ECharts | Chart.js | visx | TanStack | No library | uPlot | Plotly | AG Charts | ApexCharts | SciChart | Highcharts | swiftplot |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Survival + Scatter | 1064 | 993 | 1117 | 1214 | 1683 | 720 | 3134 | 2409 | 1024 | 1254 | 1616 | 1775 | 904 | 937 |
-| Box plot | N/A | 1270 | 1258 | 1227 | 1507 | 1198 | 3448 | N/A | 1365 | N/A | 1642 | 1881 | 1274 | 1492 |
-| Candlestick | N/A | N/A | 1441 | 1427 | N/A | 1221 | 3246 | N/A | 1512 | N/A | 1698 | 1784 | 1340 | 1494 |
-| Bar + line | 363 | N/A | 502 | 457 | 898 | 438 | 2435 | 1205 | 652 | 484 | 860 | 1870 | 492 | 673 |
-| Donut | 206 | 207 | 479 | 350 | 439 | 307 | 994 | N/A | 602 | 387 | 833 | 836 | 448 | 595 |
-| Heatmap | N/A | 475 | 804 | 857 | 939 | 580 | 1848 | N/A | 800 | N/A | 1043 | 1134 | 728 | 917 |
-| Radar | 555 | 442 | 704 | 588 | 936 | 584 | 1199 | N/A | 827 | N/A | 968 | 1251 | 674 | 747 |
-| Sankey | 434 | 229 | 468 | 462 | 673 | 433 | 1979 | N/A | 754 | N/A | N/A | N/A | 497 | 788 |
-| Stacked area | 288 | 280 | 395 | 370 | 909 | 344 | 2275 | 1114 | 574 | 413 | 727 | 1713 | 410 | 572 |
-| Stacked bar | 279 | 255 | 387 | 337 | 846 | 343 | 2468 | 1126 | 555 | 387 | 704 | 1701 | 391 | 571 |
-| Treemap | 572 | 428 | 755 | 917 | 740 | 581 | 1545 | N/A | 997 | N/A | 1054 | N/A | 806 | 645 |
+| Survival + Scatter | 1064 | 993 | 1117 | 1214 | 1683 | 720 | 3134 | 2409 | 1024 | 1254 | 1616 | 1775 | 904 | 935 |
+| Box plot | N/A | 1270 | 1258 | 1227 | 1507 | 1198 | 3448 | N/A | 1365 | N/A | 1642 | 1881 | 1274 | 1490 |
+| Candlestick | N/A | N/A | 1441 | 1427 | N/A | 1221 | 3246 | N/A | 1512 | N/A | 1698 | 1784 | 1340 | 1492 |
+| Bar + line | 363 | N/A | 502 | 457 | 898 | 438 | 2435 | 1205 | 652 | 484 | 860 | 1870 | 492 | 659 |
+| Donut | 206 | 207 | 479 | 350 | 439 | 307 | 994 | N/A | 602 | 387 | 833 | 836 | 448 | 593 |
+| Heatmap | N/A | 475 | 804 | 857 | 939 | 580 | 1848 | N/A | 800 | N/A | 1043 | 1134 | 728 | 915 |
+| Radar | 555 | 442 | 704 | 588 | 936 | 584 | 1199 | N/A | 827 | N/A | 968 | 1251 | 674 | 745 |
+| Sankey | 434 | 229 | 468 | 462 | 673 | 433 | 1979 | N/A | 754 | N/A | N/A | N/A | 497 | 786 |
+| Stacked area | 288 | 280 | 395 | 370 | 909 | 344 | 2275 | 1114 | 574 | 413 | 727 | 1713 | 410 | 570 |
+| Stacked bar | 279 | 255 | 387 | 337 | 846 | 343 | 2468 | 1126 | 555 | 387 | 704 | 1701 | 391 | 569 |
+| Treemap | 572 | 428 | 755 | 917 | 740 | 581 | 1545 | N/A | 997 | N/A | 1054 | N/A | 806 | 643 |
 
 For gallery totals, compare the six types every one of the original seven arms implements: donut, radar, Sankey, stacked area, stacked bar and treemap. Shared files count once per library. A library added later gets a total only if it implements all six, so uPlot, AG Charts, ApexCharts and SciChart show only their coverage.
 
@@ -189,7 +189,7 @@ For gallery totals, compare the six types every one of the original seven arms i
 | ApexCharts | — | — | — | — | 9/10 |
 | SciChart | — | — | — | — | 8/10 |
 | Highcharts | 1214 | 200 | 554 | 1968 | 10/10 |
-| swiftplot | 1468 | 364 | 223 | 2055 | 10/10 |
+| swiftplot | 1468 | 362 | 223 | 2053 | 10/10 |
 
 - **Counted:** the chart file, plus every file it reaches under `apps/bench/src/arms`: the library's own `shared/` (the adapter column) and `arms/shared/`. That includes library registration such as `use([...])`, callbacks and data reshaping.
 - **Not counted:** imports, comments, `src/data/*` and each arm's `main.tsx`. Types in these files emit no tokens. Typing and dependency setup are not measured.

@@ -1,7 +1,7 @@
 # swiftplot arm
 
-- swiftplot 0.5.0 from npm, no other package.
-- 19.3 KB gzip for the survival and scatter page; 15.3 to 20.1 KB per gallery type (`results/gallery-bundle.json`).
+- swiftplot 0.6.1 from npm, no other package.
+- 20.5 KB gzip for the survival and scatter page; 16.5 to 21.3 KB per gallery type (`results/gallery-bundle.json`).
 - React wrapper (`shared.tsx`): a `Plot` component calls `plot(div, options)` on mount, `chart.update(options)` when the options change and `chart.destroy()` on unmount. `@swiftplot/react` has a `Plot` component that does the same; it is not used, to keep the arm on one package.
 - `plot()` reads `use` once, so the tooltip passed to it forwards to the tooltip of the latest render.
 
@@ -16,18 +16,18 @@
 
 ## Gallery
 
-| type         | how                                                                                                      |
-| ------------ | -------------------------------------------------------------------------------------------------------- |
-| stacked-bar  | native: `bar` with a `stack` id on a `band` axis                                                         |
-| stacked-area | native: `area` with a `stack` id on a `band` axis                                                        |
-| donut        | native: `arcs` with `inner` in a polar frame                                                             |
-| radar        | native: `radar`, with `max` and `fill` set to the shared values                                          |
-| combo        | native: `bar` and a `line` with `yAxis: 'y2'` on a second y axis, which runs from 0 to the largest value |
-| heatmap      | native: `heatmap` with a `sequential` scale on two `band` axes                                           |
-| treemap      | native: `treemap` in a blank frame                                                                       |
-| sankey       | native: `sankey` in a blank frame                                                                        |
-| boxplot      | native: one `box` per group from the shared `boxplotStats`, outliers as `dots`                           |
-| candlestick  | native: `candlestick` with `down` for the falling colour                                                 |
+| type         | how                                                                                     |
+| ------------ | --------------------------------------------------------------------------------------- |
+| stacked-bar  | native: `bar` with a `stack` id on a `band` axis                                        |
+| stacked-area | native: `area` with a `stack` id on a `band` axis                                       |
+| donut        | native: `arcs` with `inner` in a polar frame                                            |
+| radar        | native: `radar`, with `max` and `fill` set to the shared values                         |
+| combo        | native: `bar` and a `line` with `yAxis: 'y2'` on a second y axis, `domain: [0, 'nice']` |
+| heatmap      | native: `heatmap` with a `sequential` scale on two `band` axes                          |
+| treemap      | native: `treemap` in a blank frame                                                      |
+| sankey       | native: `sankey` in a blank frame                                                       |
+| boxplot      | native: one `box` per group from the shared `boxplotStats`, outliers as `dots`          |
+| candlestick  | native: `candlestick` with `down` for the falling colour                                |
 
 ## Deviations
 
@@ -52,6 +52,8 @@
 - WebGL caveat: `drawArrays` returns before the GPU has drawn, and the CPU throttle slows only the main thread. With the unpublished prototype measured on 2026-11-20, a temporary `gl.readPixels` after the draw moved scatter/huge `mountMs` from 27.7 to 31.3 ms at native speed and from 59.4 to 81.4 ms at 4×. The forced read is itself a stall a normal frame doesn't pay, so the real cost lies between the two.
 
 ## Measured 2026-11-26 with 0.5.0
+
+0.6.1 changes nothing in how `plot()` mounts. A re-run on 2026-11-30 had a load average of 7–12, which slowed the unchanged arms too (no library's 4× heavy scatter went from 133.2 to 166.3 ms), so it is not published.
 
 Nine loads per cell on a busy machine (load average 4–9). Typical and heavy are from the published run of all arms (`results/report.md`); huge is an earlier run of these three arms straight after it, kept for the no-library column; the published huge numbers for swiftplot and uPlot are a later run with the empty page as baseline (`results/report.md`, "Large data, swiftplot and uPlot").
 
