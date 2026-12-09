@@ -47,7 +47,7 @@ Mount time on the heavy data, median ms. The scatter has 10,000 points and the s
 | nivo | 3,435.3 | 15,834.0 | 64.9 | 239.8 | 103.3 KB |
 
 - An empty page measures 24.7–29.5 ms at native speed and 17.1–20.8 ms at 4×, and the instrument counts in frames. Read a gap under one frame (16.7 ms), or under 20% on a heavy chart, as a tie.
-- swiftplot, uPlot, the no-library arm and visx are the fastest group on the heavy data; at native speed the first three tie. With the CPU slowed 4×, swiftplot draws the 10,000-point scatter in 54.9 ms and uPlot in 61.4 ms, a tie, and hand-written SVG in 134.4 ms.
+- swiftplot, uPlot, the no-library arm and visx are the fastest group on the heavy data; at native speed all four tie. With the CPU slowed 4×, swiftplot draws the 10,000-point scatter in 54.9 ms and uPlot in 61.4 ms, a tie, and hand-written SVG in 134.4 ms.
 - swiftplot is by the author of this benchmark, and its design came from profiling uPlot on these two charts.
 - Chart.js and ECharts, also Canvas libraries, still mount more slowly than plain SVG and visx at 10,000 points.
 - SciChart and Plotly, which draw the scatter with WebGL, pay a fixed start-up cost that barely grows with the data: SciChart takes 156.6–176.6 ms at native speed whatever the size (WASM and GPU set-up), Plotly 69.5–119.2 ms. At 10,000 points they beat Recharts and nivo but not the SVG baseline.

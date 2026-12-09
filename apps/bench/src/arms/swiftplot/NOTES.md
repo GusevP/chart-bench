@@ -1,7 +1,7 @@
 # swiftplot arm
 
-- swiftplot 0.6.1 from npm, no other package.
-- 20.5 KB gzip for the survival and scatter page; 16.5 to 21.3 KB per gallery type (`results/gallery-bundle.json`).
+- swiftplot 0.13.1 from npm, no other package.
+- 24.0 KB gzip for the survival and scatter page; 17.6 to 26.7 KB per gallery type (`results/gallery-bundle.json`).
 - React wrapper (`shared.tsx`): a `Plot` component calls `plot(div, options)` on mount, `chart.update(options)` when the options change and `chart.destroy()` on unmount. `@swiftplot/react` has a `Plot` component that does the same; it is not used, to keep the arm on one package.
 - `plot()` reads `use` once, so the tooltip passed to it forwards to the tooltip of the latest render.
 
