@@ -51,11 +51,15 @@
 - `plot()` and `update()` draw synchronously, so the wrapper calls `onSettled()` on the line after. Checked with 0.1.1 on 2026-11-23 in the built playground: every type was fully drawn at its typical size beside the no-library arm. With 0.5.0 each type ran at its largest sample without an error on 2026-11-25.
 - WebGL caveat: `drawArrays` returns before the GPU has drawn, and the CPU throttle slows only the main thread. With the unpublished prototype measured on 2026-11-20, a temporary `gl.readPixels` after the draw moved scatter/huge `mountMs` from 27.7 to 31.3 ms at native speed and from 59.4 to 81.4 ms at 4×. The forced read is itself a stall a normal frame doesn't pay, so the real cost lies between the two.
 
+## Measured 2026-12-09 with 0.13.1
+
+The published numbers: `results/report.md`, all arms on typical and heavy data, then swiftplot and uPlot on huge.
+
 ## Measured 2026-11-26 with 0.5.0
 
 0.6.1 changes nothing in how `plot()` mounts. A re-run on 2026-11-30 had a load average of 7–12, which slowed the unchanged arms too (no library's 4× heavy scatter went from 133.2 to 166.3 ms), so it is not published.
 
-Nine loads per cell on a busy machine (load average 4–9). Typical and heavy are from the published run of all arms (`results/report.md`); huge is an earlier run of these three arms straight after it, kept for the no-library column; the published huge numbers for swiftplot and uPlot are a later run with the empty page as baseline (`results/report.md`, "Large data, swiftplot and uPlot").
+Nine loads per cell on a busy machine (load average 4–9). Typical and heavy are from the run of all arms published then (`results/fresh-20261126-1x.md`, `-4x.md`); huge is an earlier run of these three arms straight after it, kept for the no-library column; the published huge numbers for swiftplot and uPlot are a later run with the empty page as baseline (`results/huge-20261126-1x.md`, `-4x.md`).
 
 `mountMs`, median:
 

@@ -25,50 +25,50 @@ Every arm draws the same thing; [`apps/bench/ARMS.md`](apps/bench/ARMS.md) is th
 
 ## Results
 
-Measured on 2026-11-26 on an Apple M3 Pro that was not idle (load average 4–9), in full Chromium with the GPU (Metal). Full tables for both CPU speeds, with spreads, are in [`apps/bench/results/report.md`](apps/bench/results/report.md).
+Measured on 2026-12-09 with swiftplot 0.13.1 on an Apple M3 Pro that was not idle (load average 6–10), in full Chromium with the GPU (Metal). Full tables for both CPU speeds, with spreads, are in [`apps/bench/results/report.md`](apps/bench/results/report.md).
 
 Mount time on the heavy data, median ms. The scatter has 10,000 points and the survival chart 6 series × 1,000 points; 4× is Chrome's CPU slowdown. Sorted by the native scatter.
 
 | library | scatter, native | scatter, 4× | survival, native | survival, 4× | library cost (gzip) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| swiftplot | 26.3 | 45.6 | 26.1 | 50.7 | 19.3 KB |
-| uPlot | 30.4 | 76.3 | 28.4 | 69.0 | 23.9 KB |
-| no library | 32.1 | 133.2 | 27.4 | 58.8 | 2.2 KB |
-| visx | 42.5 | 208.1 | 29.4 | 88.4 | 25.2 KB |
-| Plotly | 77.9 | 316.5 | 118.7 | 472.9 | 460.9 KB |
-| TanStack Charts | 81.9 | 267.6 | 38.9 | 171.0 | 56.9 KB |
-| Chart.js | 93.6 | 387.5 | 30.3 | 125.7 | 55.6 KB |
-| ECharts | 94.1 | 358.1 | 64.5 | 248.6 | 164.2 KB |
-| Highcharts | 100.6 | 406.4 | 83.1 | 358.1 | 148.5 KB |
-| SciChart | 161.2 | 510.5 | 174.5 | 576.5 | 339 KB + 829 KB WASM |
-| AG Charts Community | 161.5 | 615.2 | 151.1 | 577.2 | 328.6 KB |
-| ApexCharts | 199.9 | 822.6 | 112.3 | 490.1 | 179.9 KB |
-| Recharts | 346.4 | 1,385.7 | 140.9 | 600.2 | 106.4 KB |
-| nivo | 3,366.8 | 16,341.3 | 57.9 | 237.1 | 103.3 KB |
+| swiftplot | 26.8 | 54.9 | 28.3 | 59.1 | 24.0 KB |
+| uPlot | 28.4 | 61.4 | 27.2 | 73.2 | 23.9 KB |
+| no library | 31.8 | 134.4 | 24.3 | 57.8 | 2.2 KB |
+| visx | 43.4 | 185.3 | 27.5 | 96.2 | 25.2 KB |
+| TanStack Charts | 63.4 | 265.0 | 41.4 | 166.4 | 56.9 KB |
+| Plotly | 79.4 | 326.6 | 119.2 | 492.4 | 460.9 KB |
+| ECharts | 93.6 | 359.9 | 60.0 | 250.9 | 164.2 KB |
+| Chart.js | 94.0 | 374.6 | 32.2 | 121.6 | 55.6 KB |
+| Highcharts | 116.3 | 442.7 | 83.6 | 353.4 | 148.5 KB |
+| AG Charts Community | 159.5 | 591.0 | 152.8 | 579.0 | 328.6 KB |
+| SciChart | 166.5 | 553.5 | 176.6 | 588.7 | 339 KB + 829 KB WASM |
+| ApexCharts | 201.1 | 889.9 | 116.2 | 495.0 | 179.9 KB |
+| Recharts | 357.6 | 1,375.9 | 153.7 | 610.8 | 106.4 KB |
+| nivo | 3,435.3 | 15,834.0 | 64.9 | 239.8 | 103.3 KB |
 
-- An empty page measures 20.6–25.4 ms at native speed and 21.2–23.2 ms at 4×, and the instrument counts in frames. Read a gap under one frame (16.7 ms), or under 20% on a heavy chart, as a tie.
-- swiftplot, uPlot, the no-library arm and visx are the fastest group on the heavy data; at native speed the first three tie. With the CPU slowed 4×, swiftplot draws the 10,000-point scatter in 45.6 ms, uPlot in 76.3 ms and hand-written SVG in 133.2 ms.
+- An empty page measures 24.7–29.5 ms at native speed and 17.1–20.8 ms at 4×, and the instrument counts in frames. Read a gap under one frame (16.7 ms), or under 20% on a heavy chart, as a tie.
+- swiftplot, uPlot, the no-library arm and visx are the fastest group on the heavy data; at native speed the first three tie. With the CPU slowed 4×, swiftplot draws the 10,000-point scatter in 54.9 ms and uPlot in 61.4 ms, a tie, and hand-written SVG in 134.4 ms.
 - swiftplot is by the author of this benchmark, and its design came from profiling uPlot on these two charts.
 - Chart.js and ECharts, also Canvas libraries, still mount more slowly than plain SVG and visx at 10,000 points.
-- SciChart and Plotly, which draw the scatter with WebGL, pay a fixed start-up cost that barely grows with the data: SciChart takes 158.6–174.5 ms at native speed whatever the size (WASM and GPU set-up), Plotly 69.0–118.7 ms. At 10,000 points they beat Recharts and nivo but not the SVG baseline.
-- A timer at React's commit reports 3.2 ms for Recharts on the 10,000-point scatter. Stopping the clock after the frame is drawn gives 346.4 ms. The harness records both.
+- SciChart and Plotly, which draw the scatter with WebGL, pay a fixed start-up cost that barely grows with the data: SciChart takes 156.6–176.6 ms at native speed whatever the size (WASM and GPU set-up), Plotly 69.5–119.2 ms. At 10,000 points they beat Recharts and nivo but not the SVG baseline.
+- A timer at React's commit reports 3.3 ms for Recharts on the 10,000-point scatter. Stopping the clock after the frame is drawn gives 357.6 ms. The harness records both.
 - The nivo scatter is its SVG component. Its Canvas scatter was not measured.
 - These numbers are not comparable with the 2026-11-06 run. That run used Playwright's headless shell, which has no GPU, so WebGL ran in software; this one uses full Chromium, and every library moved, Canvas ones most at 4×.
 
 ### Large data: swiftplot and uPlot
 
-Measured on 2026-11-26 in a separate run on the same day, on the same machine (1-minute load average 5.1–6.5 before and after each pass). Only these two arms were run: with the CPU slowed 4×, every other library is already far behind them on the 10,000-point scatter above. Source: [`huge-20261126-1x.md`](apps/bench/results/huge-20261126-1x.md) and [`huge-20261126-4x.md`](apps/bench/results/huge-20261126-4x.md), nine loads per cell, none timed out.
+Measured on 2026-12-09 in a separate run straight after the one above, on the same machine (1-minute load average 6.5–7.3 before and after each pass). Only these two arms were run: with the CPU slowed 4×, every other library is already far behind them on the 10,000-point scatter above. Source: [`huge-20261209-1x.md`](apps/bench/results/huge-20261209-1x.md) and [`huge-20261209-4x.md`](apps/bench/results/huge-20261209-4x.md), nine loads per cell, none timed out.
 
 Median ms. *Mount* is the frame-inclusive time of the table above; *done signal* stops when the arm's own "drawn" callback fires, before the browser paints.
 
 | chart | library | mount, native | done signal, native | mount, 4× | done signal, 4× |
 | --- | --- | ---: | ---: | ---: | ---: |
-| survival, 10 × 10,000 points | swiftplot | 30.4 | 18.5 | 85.0 | 65.6 |
-| survival, 10 × 10,000 points | uPlot | 53.9 | 49.3 | 202.1 | 186.8 |
-| scatter, 100,000 points | swiftplot | 26.2 | 15.6 | 68.7 | 48.7 |
-| scatter, 100,000 points | uPlot | 35.1 | 30.4 | 135.2 | 118.4 |
+| survival, 10 × 10,000 points | swiftplot | 31.2 | 19.9 | 98.8 | 77.0 |
+| survival, 10 × 10,000 points | uPlot | 52.8 | 48.9 | 205.4 | 191.0 |
+| scatter, 100,000 points | swiftplot | 27.1 | 17.2 | 71.9 | 53.1 |
+| scatter, 100,000 points | uPlot | 33.6 | 29.1 | 148.5 | 127.0 |
 
-- An empty page measured 21.5–24.3 ms at native speed and 15.0–17.7 ms at 4×. By the tie rule above, the two mount times on the native scatter tie; on the survival chart, and on both charts at 4×, swiftplot is ahead.
+- An empty page measured 20.2–23.0 ms at native speed and 13.9–18.4 ms at 4×. By the tie rule above, the two mount times on the native scatter tie; on the survival chart, and on both charts at 4×, swiftplot is ahead.
 - swiftplot draws the 100,000-point scatter with WebGL. `drawArrays` returns before the GPU has finished, so its done signal, and to a lesser degree its mount time, can stop before all the points are drawn, and the 4× throttle slows the CPU, not the GPU. [`apps/bench/src/arms/swiftplot/NOTES.md`](apps/bench/src/arms/swiftplot/NOTES.md) records how much a forced GPU read-back added in an earlier run.
 - uPlot has no scatter series: its scatter is circle-drawing code written for this benchmark, after uPlot's own scatter demo (see [`apps/bench/src/arms/uplot/NOTES.md`](apps/bench/src/arms/uplot/NOTES.md)).
 
